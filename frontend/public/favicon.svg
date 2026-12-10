@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4338ca"></stop>
+      <stop offset="100%" stop-color="#6366f1"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="15" fill="url(#gradient)"></rect>
+
+  <g stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="20" y="15" width="28" height="34" rx="4"></rect>
+
+    <path d="M16 22H25
+             M16 29H25
+             M16 36H25
+             M16 43H25
+             M31 23H41
+             M31 30H41
+             M31 37H38"></path>
+  </g>
+</svg>

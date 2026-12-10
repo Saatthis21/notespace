@@ -1,0 +1,686 @@
+/* =====================================
+   NoteSpace - Refined Visual Theme
+   ===================================== */
+
+:root {
+  --theme-primary: #4f46e5;
+  --theme-primary-dark: #4338ca;
+  --theme-text: #1e293b;
+  --theme-muted: #64748b;
+  --theme-border: #e2e8f0;
+
+  --theme-gradient: linear-gradient(
+    135deg,
+    #4338ca,
+    #4f46e5,
+    #6366f1
+  );
+
+  --theme-shadow: 0 4px 16px rgba(30, 41, 59, 0.05);
+  --theme-hover-shadow: 0 12px 28px rgba(30, 41, 59, 0.10);
+}
+
+/* Application background */
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f5f3ff 0%,
+    #f8fafc 50%,
+    #f1f5f9 100%
+  );
+  color: var(--theme-text);
+}
+
+/* =====================================
+   Unified sticky header
+   ===================================== */
+
+.workspace-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+
+  padding: 12px 0;
+
+  background: rgba(248, 250, 252, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.workspace-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 28px 32px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    115deg,
+    #312e81 0%,
+    #4338ca 50%,
+    #4f46e5 80%,
+    #6366f1 100%
+  );
+
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(67, 56, 202, 0.16);
+}
+
+/* Decorative background circles */
+
+.workspace-banner::before,
+.workspace-banner::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.workspace-banner::before {
+  width: 300px;
+  height: 300px;
+  top: -170px;
+  right: -20px;
+}
+
+.workspace-banner::after {
+  width: 240px;
+  height: 240px;
+  bottom: -160px;
+  right: 90px;
+}
+
+/* Brand identity */
+
+.workspace-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.workspace-brand-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+
+  color: #ffffff;
+  font-size: 2rem;
+}
+
+.workspace-brand-content {
+  min-width: 0;
+}
+
+.workspace-label {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #e0e7ff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.workspace-title {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 5px;
+}
+
+.workspace-description {
+  color: #eef2ff;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Header New Note button */
+
+.workspace-new-note {
+  flex-shrink: 0;
+
+  background: #ffffff;
+  color: #4338ca;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+
+  padding: 11px 20px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.workspace-new-note:hover:not(:disabled) {
+  background: #eef2ff;
+  color: #312e81;
+  border-color: #eef2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+}
+
+.workspace-new-note:disabled {
+  background: #ffffff;
+  color: #4338ca;
+  opacity: 0.6;
+}
+
+/* =====================================
+   Primary buttons
+   ===================================== */
+
+.btn-notespace {
+  color: #ffffff;
+  background: var(--theme-gradient);
+  border-color: var(--theme-primary);
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.18);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-notespace:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--theme-primary-dark);
+  border-color: var(--theme-primary-dark);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  transform: translateY(-1px);
+}
+
+/* =====================================
+   Dashboard statistics
+   ===================================== */
+
+.stat-card {
+  border-radius: 16px;
+  box-shadow: var(--theme-shadow);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.stat-card:has(.stat-primary),
+.note-stats .row > :nth-child(1) .stat-card {
+  background: linear-gradient(135deg, #ffffff, #eef2ff);
+  border-color: #dbe2fe;
+}
+
+.stat-card:has(.stat-success),
+.note-stats .row > :nth-child(2) .stat-card {
+  background: linear-gradient(135deg, #ffffff, #ecfdf5);
+  border-color: #d1fae5;
+}
+
+.stat-card:has(.stat-warning),
+.note-stats .row > :nth-child(3) .stat-card {
+  background: linear-gradient(135deg, #ffffff, #fffbeb);
+  border-color: #fef3c7;
+}
+
+.stat-icon {
+  border-radius: 14px;
+}
+
+.stat-primary {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.stat-success {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.stat-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* =====================================
+   Notes section
+   ===================================== */
+
+.notes-section-heading {
+  margin-top: 8px;
+}
+
+.notes-section-heading h2 {
+  color: var(--theme-text);
+  letter-spacing: -0.3px;
+}
+
+.note-count-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* =====================================
+   Note cards
+   ===================================== */
+
+.note-card {
+  background: #ffffff;
+  border: 1px solid var(--theme-border);
+  border-radius: 18px;
+  box-shadow: var(--theme-shadow);
+  overflow: hidden;
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.note-card-accent {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #4338ca,
+    #6366f1,
+    #818cf8
+  );
+}
+
+.note-type-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #4338ca;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+
+.note-type-badge {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.note-title {
+  color: var(--theme-text);
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
+}
+
+.note-preview {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.note-card hr {
+  border-color: var(--theme-border);
+  opacity: 1;
+}
+
+/* Hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+  .note-card:hover {
+    transform: translateY(-4px);
+    border-color: #c7d2fe;
+    box-shadow: var(--theme-hover-shadow);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--theme-hover-shadow);
+  }
+}
+
+/* =====================================
+   Note action buttons
+   ===================================== */
+
+.note-card .btn {
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 7px 12px;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.note-card .btn-outline-secondary {
+  color: #475569;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.note-card .btn-outline-secondary:hover {
+  color: #1e293b;
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+.note-card .btn-outline-primary {
+  color: #4338ca;
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.note-card .btn-outline-primary:hover {
+  color: #ffffff;
+  background: #4338ca;
+  border-color: #4338ca;
+}
+
+.note-card .btn-outline-danger {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.note-card .btn-outline-danger:hover {
+  color: #ffffff;
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* =====================================
+   Search and form controls
+   ===================================== */
+
+.form-control,
+.form-select,
+.input-group-text {
+  border-color: #dbe2ea;
+}
+
+.form-control,
+.form-select {
+  border-radius: 10px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.input-group-text {
+  background: #ffffff;
+  color: var(--theme-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+/* Empty state */
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #cbd5e1;
+  border-radius: 18px;
+}
+
+.empty-state > .bi {
+  color: #6366f1 !important;
+}
+
+/* =====================================
+   Modal dialogs
+   ===================================== */
+
+.note-dialog {
+  border: 1px solid var(--theme-border);
+  border-radius: 20px;
+
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.18),
+    0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.note-dialog::backdrop {
+  background: rgba(30, 41, 59, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.note-dialog[open] {
+  animation: dialog-entrance 220ms ease-out;
+}
+
+@keyframes dialog-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Notifications */
+
+.alert {
+  border-radius: 10px;
+  animation: notification-entrance 200ms ease-out;
+}
+
+@keyframes notification-entrance {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 3px;
+}
+
+.workspace-new-note:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Prevent focused controls being hidden behind sticky header */
+
+html {
+  scroll-padding-top: 160px;
+}
+
+/* =====================================
+   Responsive layout
+   ===================================== */
+
+@media (max-width: 767.98px) {
+  .workspace-banner {
+    padding: 22px;
+  }
+
+  .workspace-brand {
+    gap: 14px;
+  }
+
+  .workspace-brand-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 1.6rem;
+    border-radius: 14px;
+  }
+
+  .workspace-label {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+
+  .workspace-description {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+
+  .workspace-header {
+    padding: 8px 0;
+  }
+
+  .workspace-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .workspace-brand-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+
+  .workspace-title {
+    font-size: 1.5rem;
+  }
+
+  .workspace-label {
+    display: none;
+  }
+
+  .workspace-new-note {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .note-card {
+    border-radius: 14px;
+  }
+
+  .note-dialog {
+    border-radius: 16px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .note-card .btn {
+    min-height: 40px;
+    padding: 6px 10px;
+  }
+}
+
+/* =====================================
+   Reduced motion accessibility
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .note-card,
+  .stat-card,
+  .btn-notespace,
+  .workspace-new-note,
+  .note-card .btn,
+  .form-control,
+  .form-select,
+  .note-dialog,
+  .alert {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Compact statistics layout for mobile devices */
+
+@media (max-width: 575.98px) {
+  .note-stats .row {
+    --bs-gutter-x: 0.5rem;
+    --bs-gutter-y: 0.5rem;
+  }
+
+  .note-stats .row > * {
+    flex: 0 0 auto;
+    width: 33.333333%;
+  }
+
+  .note-stats .stat-card {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px 6px !important;
+    gap: 8px !important;
+  }
+
+  .note-stats .stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+
+  .note-stats .text-secondary-custom {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Consistent New Note button interaction states */
+
+.workspace-new-note {
+  --bs-btn-color: #4338ca;
+  --bs-btn-bg: #ffffff;
+  --bs-btn-border-color: #ffffff;
+
+  --bs-btn-hover-color: #312e81;
+  --bs-btn-hover-bg: #eef2ff;
+  --bs-btn-hover-border-color: #eef2ff;
+
+  --bs-btn-active-color: #312e81;
+  --bs-btn-active-bg: #e0e7ff;
+  --bs-btn-active-border-color: #e0e7ff;
+}
+
+.workspace-new-note:focus-visible {
+  color: #4338ca;
+  background: #ffffff;
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
