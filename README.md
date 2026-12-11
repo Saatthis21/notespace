@@ -8,7 +8,11 @@ The application uses Vue.js for the frontend, Node.js and Express.js for the RES
 
 ## Live Demo
 
-Live deployment is pending. The application URL will be added after deployment.
+**Live Application:** [NoteSpace](https://notespace-pxko.onrender.com)
+
+The application is hosted on Render and uses Neon PostgreSQL for persistent data storage.
+
+The free hosting instance may take approximately one minute to start after a period of inactivity.
 
 ## Features
 
@@ -33,6 +37,7 @@ Live deployment is pending. The application URL will be added after deployment.
 | Version Control | Git and GitHub |
 | Containerisation | Docker, Docker Desktop |
 | Windows Container Environment | WSL 2 |
+| Cloud Deployment | Render |
 
 ## Getting Started
 
@@ -157,6 +162,9 @@ The application was verified through manual functional testing, automated backen
 | Docker environment file exclusion | Passed |
 | API and database connectivity inside Docker | Passed |
 | Docker functional regression testing | 8/8 passed |
+| Live API and database connectivity | Passed |
+| Live application regression testing | 9/9 passed |
+| Automatic deployment from GitHub | Passed |
 
 Run the automated tests while the backend is running:
 
@@ -206,9 +214,13 @@ AI was used to support interface design, UI refinement and testing. I reviewed t
 
 ## Deployment and Demo Notes
 
-The application is designed to run as a single web service with a separately hosted PostgreSQL database. It supports both standard Node.js execution and Docker-based containerised execution.
+NoteSpace is deployed on Render using the native Node.js runtime, with Neon PostgreSQL providing cloud-based persistent data storage.
 
-Database credentials are provided through environment variables rather than stored in the repository or Docker image.
+Automatic deployment is configured through GitHub, allowing application updates to be deployed when changes are pushed to the main branch.
+
+The project also supports Docker containerisation, which has been successfully built, executed and tested locally.
+
+Database credentials are managed through environment variables rather than stored in the repository or Docker image.
 
 NoteSpace is a shared demonstration application without individual user accounts or authentication. Use only non-sensitive sample notes in the public demo.
 
