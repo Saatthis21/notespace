@@ -684,3 +684,51 @@ html {
   outline: 3px solid #ffffff;
   outline-offset: 4px;
 }
+
+/* =====================================
+   Premium motion enhancements
+   ===================================== */
+
+/* Slow animated gradient header */
+
+.workspace-banner {
+  background-size: 200% 200%;
+  animation: workspace-gradient 12s ease-in-out infinite;
+}
+
+@keyframes workspace-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Smooth note card entrance */
+
+.note-card {
+  animation: note-card-entrance 350ms ease-out;
+}
+
+@keyframes note-card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-banner,
+  .note-card {
+    animation: none;
+  }
+}
