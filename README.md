@@ -4,11 +4,11 @@
 
 NoteSpace is a responsive full-stack note management application that allows users to create, view, edit, delete, search and organise their notes through a clean and modern interface.
 
-The application uses Vue.js for the frontend, Node.js and Express for the REST API, and PostgreSQL for persistent data storage.
+The application uses Vue.js for the frontend, Node.js and Express.js for the REST API, and PostgreSQL for persistent data storage. It also supports Docker containerisation for consistent application execution across different environments.
 
 ## Live Demo
 
-Deployment is in progress. The live application URL will be added here after deployment.
+Live deployment is pending. The application URL will be added after deployment.
 
 ## Features
 
@@ -17,7 +17,9 @@ Deployment is in progress. The live application URL will be added here after dep
 - Dashboard statistics and note timestamps.
 - Form validation with character counters.
 - Loading, success, error and empty-state feedback.
-- Responsive interface with a sticky header for easy access to New Note.
+- Responsive interface for mobile, tablet and desktop devices.
+- Sticky header for easy access to New Note.
+- Docker support for containerised application execution.
 
 ## Technology Stack
 
@@ -25,14 +27,21 @@ Deployment is in progress. The live application URL will be added here after dep
 | --- | --- |
 | Frontend | Vue.js 3, JavaScript, Vite |
 | UI | Bootstrap 5, Bootstrap Icons, custom CSS |
-| Backend | Node.js, Express.js |
+| Backend | Node.js 24, Express.js |
 | Database | PostgreSQL (Neon) |
 | Testing | Node.js built-in test runner, browser DevTools, manual functional testing |
-| Version control | Git and GitHub |
+| Version Control | Git and GitHub |
+| Containerisation | Docker, Docker Desktop |
+| Windows Container Environment | WSL 2 |
 
 ## Getting Started
 
-**Prerequisites:** Node.js 24, npm, Git and a PostgreSQL database (such as Neon).
+### Prerequisites
+
+- Node.js 24
+- npm
+- Git
+- PostgreSQL database (such as Neon)
 
 ### 1. Clone the repository and install dependencies
 
@@ -74,7 +83,9 @@ Start the frontend in another terminal:
 npm run dev --prefix frontend
 ```
 
-Open http://localhost:5173. The backend runs at http://localhost:5000.
+Open http://localhost:5173.
+
+The backend runs at http://localhost:5000.
 
 ### Production Build
 
@@ -85,12 +96,67 @@ npm start --prefix backend
 
 Open http://localhost:5000 to use the production build.
 
+## Running with Docker
+
+NoteSpace supports Docker containerisation using a multi-stage Dockerfile that builds the Vue.js frontend and packages it together with the Express.js backend in a single Docker image.
+
+### Prerequisites
+
+- Docker Desktop or Docker Engine
+- An initialised PostgreSQL database
+- A valid `backend/.env` file
+
+Complete the database configuration and initialisation steps in the Getting Started section before running the container.
+
+### 1. Build the Docker image
+
+From the project root, run:
+
+```bash
+docker build -t notespace:1.0 .
+```
+
+### 2. Run the container
+
+```bash
+docker run --rm --name notespace-app --env-file backend/.env -e PORT=5000 -p 127.0.0.1:5001:5000 notespace:1.0
+```
+
+Open http://localhost:5001.
+
+The frontend and backend run together inside the container while connecting to the existing PostgreSQL database.
+
+### 3. Verify the application
+
+```bash
+curl http://localhost:5001/api/health
+curl http://localhost:5001/api/health/database
+```
+
+### 4. Stop the container
+
+```bash
+docker stop notespace-app
+```
+
+Database credentials are supplied at runtime through environment variables. The `.dockerignore` file excludes private environment files and unnecessary local files from the Docker build.
+
 ## Testing
 
-- Manual testing covered CRUD, search, sorting, validation and API error handling.
-- All 12 automated backend boundary-value tests passed.
-- Responsive layouts were reviewed using browser DevTools for mobile, tablet and desktop.
-- The production build completed successfully.
+The application was verified through manual functional testing, automated backend testing, responsive testing and Docker integration testing.
+
+| Testing Area | Result |
+| --- | --- |
+| CRUD functionality | Passed |
+| Search and sorting | Passed |
+| Form validation and API error handling | Passed |
+| Automated backend boundary-value testing | 12/12 passed |
+| Responsive interface testing | Reviewed across mobile, tablet and desktop widths |
+| Production build | Passed |
+| Docker image build and container startup | Passed |
+| Docker environment file exclusion | Passed |
+| API and database connectivity inside Docker | Passed |
+| Docker functional regression testing | 8/8 passed |
 
 Run the automated tests while the backend is running:
 
@@ -140,7 +206,9 @@ AI was used to support interface design, UI refinement and testing. I reviewed t
 
 ## Deployment and Demo Notes
 
-The application is designed to run as one web service with a separately hosted PostgreSQL database. Database credentials are provided through environment variables rather than stored in the repository.
+The application is designed to run as a single web service with a separately hosted PostgreSQL database. It supports both standard Node.js execution and Docker-based containerised execution.
+
+Database credentials are provided through environment variables rather than stored in the repository or Docker image.
 
 NoteSpace is a shared demonstration application without individual user accounts or authentication. Use only non-sensitive sample notes in the public demo.
 
